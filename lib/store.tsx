@@ -5,17 +5,19 @@ import type { PetId } from "@/lib/data";
 
 export type Sponsorship = { petId: PetId; amount: number; since: string };
 
-type Saved = { sponsorship: Sponsorship | null; seenIntro: boolean };
+type Saved = { sponsorship: Sponsorship | null; seenIntro: boolean; email: string | null };
 
 type Store = Saved & {
   ready: boolean; // false until we've read localStorage
   sponsor: (petId: PetId, amount: number) => void;
   stop: () => void;
   markSeen: () => void;
+  signIn: (email: string) => void;
+  signOut: () => void;
 };
 
 const KEY = "potl:v1";
-const EMPTY: Saved = { sponsorship: null, seenIntro: false };
+const EMPTY: Saved = { sponsorship: null, seenIntro: false, email: null };
 
 const StoreContext = createContext<Store | null>(null);
 
@@ -49,6 +51,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setSaved((s) => ({ ...s, sponsorship: { petId, amount, since: new Date().toISOString() } })),
     stop: () => setSaved((s) => ({ ...s, sponsorship: null })),
     markSeen: () => setSaved((s) => (s.seenIntro ? s : { ...s, seenIntro: true })),
+    signIn: (email) => setSaved((s) => ({ ...s, email })),
+    signOut: () => setSaved((s) => ({ ...s, email: null })),
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
