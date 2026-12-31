@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { PawLogo, PawTrail } from "@/components/paws";
+import { MarkSeen } from "@/components/MarkSeen";
 
 export default function WelcomePage() {
   return (
     <div className="min-h-dvh bg-green">
       <main className="relative mx-auto flex min-h-dvh max-w-[430px] flex-col overflow-hidden px-7 pb-7 text-white">
+        <MarkSeen />
         <PawTrail />
 
         <div className="flex flex-col items-center gap-[22px] pt-[244px] text-center">

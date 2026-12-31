@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { getPet } from "@/lib/data";
+import { useStore } from "@/lib/store";
+
 
 const AMOUNTS = [10, 20, 50];
 const METHODS = [
@@ -15,6 +17,7 @@ const METHODS = [
 function Checkout() {
   const params = useSearchParams();
   const router = useRouter();
+  const { sponsor } = useStore();
 
   // Read and check values from the URL: never trust them blindly
   const pet = getPet(params.get("pet") ?? "");
@@ -37,13 +40,15 @@ function Checkout() {
     );
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault(); // stop the browser's full-page form submit
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
       setError("Enter an email address like you@example.com");
       return;
     }
     setPaying(true);
+    sponsor(pet!.id, amount);
+    
     // Pretend payment (no money moves). Stripe test mode can go here later.
     setTimeout(() => router.push(`/sponsored?pet=${pet!.id}&amount=${amount}`), 700);
   }

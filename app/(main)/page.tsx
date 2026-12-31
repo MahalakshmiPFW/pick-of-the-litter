@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useStore } from "@/lib/store";
 import { PETS, getPet, type PetId } from "@/lib/data";
 import { PetCard } from "@/components/PetCard";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -12,6 +14,13 @@ export default function Home() {
   const [pickedId, setPickedId] = useState<PetId>("kopi");
   const [amount, setAmount] = useState(20);
   const [skipped, setSkipped] = useState(false);
+  
+  const router = useRouter();
+  const { ready, seenIntro } = useStore();
+
+  useEffect(() => {
+    if (ready && !seenIntro) router.replace("/welcome");
+  }, [ready, seenIntro, router]);
 
   const pet = getPet(pickedId)!; // derived from state, not stored separately
 
