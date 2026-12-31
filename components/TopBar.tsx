@@ -40,10 +40,10 @@ export function TopBar() {
             </Link>
           ))}
         </nav>
+        <div className="col-start-2 row-start-1 md:col-start-3">
+          <SignIn />
+        </div>
       </div>
     </header>
   );
-  <div className="col-start-2 row-start-1 md:col-start-3">
-    <SignIn />
-  </div>
 }
