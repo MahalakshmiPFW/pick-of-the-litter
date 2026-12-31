@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { PawLogo } from "@/components/paws";
 
 const TABS = [
   { href: "/", label: "This month" },
@@ -17,8 +18,9 @@ export function TopBar() {
   return (
     <header className="bg-green text-white">
       <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 pt-5 md:flex-row md:items-center md:justify-between md:px-8 md:py-4">
-        <Link href="/" className="font-display text-[22px] font-extrabold text-sun">
-          Pick of the Litter
+        <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-[22px] font-extrabold text-sun">
+          <PawLogo size={28} />
+          <span className="max-[359px]:sr-only">Pick of the Litter</span>
         </Link>
         <nav aria-label="Main" className="flex gap-5 overflow-x-auto">
           {TABS.map((tab) => (

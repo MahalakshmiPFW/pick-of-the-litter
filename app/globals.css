@@ -35,3 +35,25 @@ h1, h2, h3 {
     outline-offset: 2px;
   }
 }
+
+/* Each element's own style is its FINISHED look. Animations only add the entrance. */
+@keyframes walk  { from { opacity: 0; transform: scale(0.4); } }
+@keyframes glow  { from, 40% { filter: drop-shadow(0 0 7px rgb(255 201 60 / 0.95)); } }
+@keyframes pop   { from { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.18); } }
+@keyframes rise  { from { opacity: 0; transform: translateY(22px); } }
+@keyframes fade  { from { opacity: 0; } }
+@keyframes slide { from { opacity: 0; transform: translateX(32px); } }
+@keyframes deal  { from { opacity: 0; transform: translateY(60px) rotate(0deg); } }
+
+.anim { animation-duration: 0.55s; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+.anim-walk  { animation-name: walk; animation-duration: 0.4s; }
+.anim-glow  { animation: glow 1.3s ease-out both; }
+.anim-pop   { animation-name: pop; transform-box: fill-box; transform-origin: center; }
+.anim-rise  { animation-name: rise; }
+.anim-fade  { animation-name: fade; animation-duration: 0.8s; }
+.anim-slide { animation-name: slide; animation-duration: 0.45s; }
+.anim-deal  { animation-name: deal; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim, .anim-glow { animation: none !important; }
+}
