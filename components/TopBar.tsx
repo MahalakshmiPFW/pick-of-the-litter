@@ -13,7 +13,8 @@ const TABS = [
 
 export function TopBar() {
   const path = usePathname();
-  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const isActive = (href: string) =>
+    href === "/" ? path === "/" || path.startsWith("/checkout") : path.startsWith(href);
 
   return (
     <header className="bg-green text-white">
