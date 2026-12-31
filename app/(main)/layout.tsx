@@ -5,9 +5,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <TopBar />
-      <body className="antialiased">
-        <StoreProvider>{children}</StoreProvider>
-      </body>
+      {children}
     </>
   );
 }
