@@ -2,13 +2,18 @@ import type { Pet } from "@/lib/data";
 
 type Props = {
   pet: Pet;
-  selected?: boolean;
+  selected: boolean;
+  onSelect: () => void;
 };
 
-export function PetCard({ pet, selected = false }: Props) {
+export function PetCard({ pet, selected, onSelect }: Props) {
   return (
-    <div
-      className={`flex w-[150px] shrink-0 flex-col overflow-hidden rounded-t-[20px] pt-4 text-ink md:w-auto md:flex-1 ${
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      className={`flex w-[150px] shrink-0 flex-col overflow-hidden rounded-t-[20px] pt-4 text-left text-ink transition-[height] duration-300 md:w-auto md:flex-1 ${
         selected ? "h-[300px] md:h-[270px]" : "h-[250px] md:h-[225px]"
       }`}
       style={{ background: pet.bg }}
@@ -24,9 +29,9 @@ export function PetCard({ pet, selected = false }: Props) {
       )}
       <img
         src={`/pets/${pet.id}.svg`}
-        alt={`${pet.name} the ${pet.species.toLowerCase()}`}
+        alt=""
         className="mt-auto h-[150px] w-full object-contain object-bottom md:h-[140px]"
       />
-    </div>
+    </button>
   );
 }
